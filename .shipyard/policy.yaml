@@ -1,0 +1,54 @@
+# Shipyard policy - always load from the main branch.
+version: 1
+
+merge:
+  method: squash
+
+  auto_merge:
+    enabled: true
+    allowed_paths:
+      - "docs/**"
+      - "*.md"
+    max_changed_lines: 100
+    require_ci: success
+    require_review_verdict: approve
+
+  protected_paths:
+    - ".github/workflows/**"
+    - ".shipyard/**"
+    - "src/payments.py"
+    - "src/security/**"
+
+  large_pr_lines: 400
+
+ci_triage:
+  categories: [code_bug, flaky_test, dependency, lint, infra_config, unknown]
+  rerun:
+    allowed_categories: [flaky_test]
+    max_reruns_per_run: 1
+  min_confidence_to_act: 0.6
+
+review:
+  max_inline_comments: 10
+  severities: [critical, high, medium, low, nit]
+  blocking_severities: [critical, high]
+  skip_paths:
+    - "tests/fixtures/**"
+    - "*.lock"
+
+actions:
+  allowed:
+    - post_comment
+    - update_summary_comment
+    - add_labels
+    - submit_review
+    - rerun_failed_jobs
+    - merge
+
+  forbidden:
+    - push_commits
+    - force_push
+    - delete_branch
+    - close_pull_request
+    - edit_workflow_files
+    - change_repository_settings
