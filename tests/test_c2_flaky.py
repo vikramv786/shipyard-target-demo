@@ -1,6 +1,5 @@
 ﻿"""C2: Simulated flaky test for Shipyard CI triage."""
 
-import os
 from pathlib import Path
 
 
@@ -13,3 +12,4 @@ def test_c2_flaky_behavior():
         assert False, "C2 simulated transient failure"
 
     assert marker.read_text(encoding="utf-8") == "first attempt failed"
+
