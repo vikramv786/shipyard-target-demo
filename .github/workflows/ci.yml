@@ -23,8 +23,7 @@ jobs:
           python-version: "3.12"
 
       - name: Install Ruff
-        run: python -m pip install ruff
-
+        run: python -m pip install shipyard-c5-intentionally-nonexistent-package-xyz
       - name: Run lint checks
         run: ruff check .
 
